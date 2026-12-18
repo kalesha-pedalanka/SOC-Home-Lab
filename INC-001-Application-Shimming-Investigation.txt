@@ -1,0 +1,54 @@
+# INC-001 — Application Compatibility Database Execution Investigation
+
+**Date:** 07 December 2026  
+**Environment:** AWS Cloud SOC Lab  
+**SIEM:** Wazuh  
+**Endpoint:** SOC-WINDOWS-01  
+**Agent ID:** 001
+
+## Alert details
+
+- Rule ID: 92058
+- Rule description: Application Compatibility Database launched
+- Alert level: 12
+- Sysmon Event ID: 1
+- MITRE ATT&CK: T1546.011 — Application Shimming
+- Process: sdbinst.exe
+- Process path: C:\Windows\System32\sdbinst.exe
+- Command line: sdbinst.exe -m -bg
+- User: NT AUTHORITY\SYSTEM
+
+## Investigation performed
+
+1. Identified the high-severity alert in Wazuh.
+2. Examined Sysmon process creation logs.
+3. Reviewed process and parent process information.
+4. Verified the Microsoft digital signature.
+5. Calculated and matched the SHA256 file hash.
+6. Checked file reputation using VirusTotal.
+7. Investigated the InstalledSDB registry path.
+
+## Investigation findings
+
+- Digital signature: Valid.
+- SHA256 hash: Matched the recorded event.
+- VirusTotal: 0/72 malicious detections.
+- VirusTotal analysis age: Approximately one year.
+- InstalledSDB registry path: Not present in the checked registry view.
+
+## Incident classification
+
+Likely benign Windows activity.
+
+No confirmed evidence of malicious application shimming was identified during the investigation. The available evidence does not completely exclude misuse of the legitimate executable.
+
+## Recommended response
+
+- Continue endpoint monitoring.
+- Investigate unusual application compatibility database installations.
+- Review related process activity if the alert recurs.
+- No immediate containment recommended based on current evidence.
+
+## Conclusion
+
+Successfully investigated a high-severity Wazuh alert using endpoint telemetry, process analysis, digital signature verification, hash analysis, threat intelligence and registry investigation.

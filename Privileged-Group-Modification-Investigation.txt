@@ -1,0 +1,135 @@
+# SOC Incident Investigation Report
+
+## Privileged Group Modification Detection
+
+### 1. Incident overview
+
+- Project: AWS Wazuh SOC Lab
+- Incident date: 08 December 2026
+- Incident type: Privileged Group Modification
+- Severity: High
+- Detection source: Wazuh SIEM
+- Classification: Benign — Authorized Security Simulation
+- Status: Investigated, pending cleanup
+
+### 2. Detection details
+
+- Endpoint: SOC-WINDOWS-01
+- Computer name: ZEBRONICS
+- Windows Event ID: 4732
+- Event Record ID: 3243152
+- Wazuh Rule ID: 60154
+- Wazuh Rule Level: 12
+- Rule description: Administrators Group Changed
+- Event time: 12:10:16 PM
+- Alert time: 12:10:20.951 PM
+- Observed timestamp difference: Approximately 4.95 seconds
+- Total matching alerts: 1
+
+### 3. Investigation findings
+
+A temporary local account named SOC-Privilege-Test was created and disabled before being added to the local Administrators group.
+
+Windows Security auditing recorded Event ID 4732. The Wazuh agent forwarded the event to the AWS-hosted Wazuh server, where rule 60154 generated a high-severity alert.
+
+The responsible user, affected group and member SID were identified through detailed alert investigation.
+
+### 4. Account and group analysis
+
+- Responsible user: sathi
+- Subject domain: ZEBRONICS
+- Subject SID ending: 1001
+- Added account: SOC-Privilege-Test
+- Member SID ending: 1006
+- Target group: Administrators
+- Target group SID: S-1-5-32-544
+- Group domain: Builtin
+- Account enabled: False
+- Principal source: Local
+- Administrator group membership: Confirmed
+- SID correlation: Successful
+
+The test account remained disabled during the verified group modification investigation.
+
+### 5. MITRE ATT&CK mapping
+
+Original Wazuh mapping:
+
+- Technique ID: T1484
+- Technique: Domain Policy Modification
+- Tactics: Defense Evasion, Privilege Escalation
+
+Analyst scenario mapping:
+
+- Technique ID: T1098.007
+- Parent technique: Account Manipulation
+- Sub-technique: Additional Local or Domain Groups
+- Tactics: Persistence, Privilege Escalation
+
+The analyst mapping more specifically describes the observed local group membership modification.
+
+### 6. Troubleshooting performed
+
+Initially, Windows Event ID 4732 was not found.
+
+Further investigation identified that the temporary account had not been successfully added to the Administrators group.
+
+The audit policy and account status were checked, and the group modification was repeated successfully.
+
+Windows subsequently generated Event ID 4732, and Wazuh detected the activity.
+
+### 7. Potential security impact
+
+Unauthorized privileged group modification could enable:
+
+- Privilege escalation
+- Persistent administrative access
+- Unauthorized system configuration changes
+- Security control modification
+- Access to sensitive information
+- Security monitoring interference
+
+No malicious activity was established during this authorized simulation.
+
+### 8. Compliance mapping
+
+- GDPR: IV_35.7.d, IV_32.2
+- GPG13: 7.10
+- HIPAA: 164.312.a.2.I, 164.312.a.2.II, 164.312.b
+- NIST 800-53: AC.2, IA.4, AU.14, AC.7
+- PCI DSS: 8.1.2, 10.2.5
+- TSC: CC6.8, CC7.2, CC7.3
+
+### 9. Evidence references
+
+- Privileged-Group-01-Audit-Policy.png
+- Privileged-Group-02-Account-Creation.png
+- Privileged-Group-03-Administrator-Membership.png
+- Privileged-Group-04-Event-4732.png
+- Privileged-Group-05-Member-SID-Verification.png
+- Privileged-Group-06-Wazuh-Alert-Detection.png
+- Privileged-Group-07-Detailed-Alert-Investigation.png
+- Privileged-Group-08-MITRE-ATTACK-Mapping.png
+- Privileged-Group-09-SID-and-Membership-Verification.png
+
+Evidence references should be checked against the actual saved screenshots.
+
+### 10. Recommended incident response
+
+- Verify authorization for privileged group changes.
+- Identify the responsible user and affected account.
+- Review recent account creation and authentication events.
+- Investigate suspicious privileged account activity.
+- Remove unauthorized privileged group memberships.
+- Disable compromised accounts when appropriate.
+- Escalate confirmed unauthorized activity according to incident response procedures.
+
+### 11. Final conclusion
+
+The AWS-hosted Wazuh SIEM successfully detected a local Administrators group membership modification on the monitored Windows endpoint.
+
+The alert was investigated, correlated with Windows Security logs and classified as an authorized security simulation.
+
+Detection result: Successful.
+
+Closure status: Pending privileged group membership removal and temporary account deletion.

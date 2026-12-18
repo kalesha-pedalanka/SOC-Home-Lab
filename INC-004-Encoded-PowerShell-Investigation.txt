@@ -1,0 +1,76 @@
+# INC-004 — Encoded PowerShell Execution Investigation
+
+## 1. Incident Overview
+
+- Incident ID: INC-004
+- Incident Name: Encoded PowerShell Execution
+- Incident Date: 07-12-2026
+- Detection Platform: Wazuh SIEM hosted on AWS
+- Endpoint: SOC-WINDOWS-01
+- Agent ID: 001
+- Alert Severity: High
+- Rule Level: 12
+- Rule ID: 92057
+
+## 2. Detection Details
+
+Wazuh detected a PowerShell process spawning another PowerShell process that executed a Base64-encoded command.
+
+- Event ID: 1
+- Log Source: Microsoft-Windows-Sysmon
+- Process Name: powershell.exe
+- Process ID: 13316
+- Parent Process ID: 20332
+- Parent Process: powershell.exe
+- Integrity Level: High
+- Alert Timestamp: 13:35:37.398
+
+## 3. MITRE ATT&CK Mapping
+
+- Technique ID: T1059.001
+- Technique: PowerShell
+- Tactic: Execution
+
+## 4. Investigation
+
+The investigation included:
+
+- Wazuh alert analysis
+- Sysmon process creation analysis
+- Parent and child process identification
+- Command-line inspection
+- Base64 payload decoding
+- MITRE ATT&CK verification
+
+## 5. Payload Analysis
+
+The encoded payload was decoded using PowerShell without executing the decoded content.
+
+Decoded command:
+
+`Write-Output "SOC Lab PowerShell Test"`
+
+The command prints a test message and does not contain malicious instructions.
+
+## 6. Incident Classification
+
+- Detection Classification: True Positive — Authorized Simulation
+- Actual Threat: Benign
+- Business Impact: None identified
+- Containment Required: No
+- Escalation Required: No
+- Incident Status: Closed following documentation
+
+## 7. Recommendations
+
+- Monitor encoded PowerShell execution.
+- Investigate suspicious parent-child process relationships.
+- Enable PowerShell Script Block Logging where appropriate.
+- Correlate PowerShell alerts with endpoint and network telemetry.
+- Decode suspicious payloads without executing them.
+
+## 8. Conclusion
+
+The controlled simulation successfully validated the ability of the AWS-hosted Wazuh SIEM to detect encoded PowerShell execution. The investigation demonstrated alert triage, process analysis, payload decoding, threat classification and MITRE ATT&CK mapping.
+
+No malicious activity was identified in the decoded test payload. This conclusion is limited to the investigated event.

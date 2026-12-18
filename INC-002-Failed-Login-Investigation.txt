@@ -1,0 +1,66 @@
+# INC-002 — Failed Windows Login Investigation
+
+## Incident Overview
+- Incident ID: INC-002
+- Date: 07 December 2026
+- Detection Tool: Wazuh SIEM
+- Infrastructure: AWS EC2
+- Endpoint: SOC-WINDOWS-01
+- Operating System: Windows 11
+- Rule ID: 60122
+- Rule Level: 5
+- Status: Resolved — Authorized Simulation
+
+## Alert Description
+Logon Failure - Unknown user or bad password.
+
+## Investigation Details
+- Windows Event ID: 4625
+- Target Username: SOC-TestUser
+- Endpoint IP: 192.168.1.55
+- Source IP: ::1 (IPv6 localhost)
+- Logon Type: 2 (Interactive)
+- Authentication Package: Negotiate
+- Logon Process: seclogo
+- Caller Process: C:\Windows\System32\svchost.exe
+- Status Code: 0xC000006D
+- Substatus Code: 0xC0000064
+- Failure Reason: Username does not exist.
+- Alert Count: 1
+
+## Detection Query
+
+agent.name:"SOC-WINDOWS-01" AND data.win.system.eventID:"4625"
+
+## MITRE ATT&CK Mapping
+- Technique ID: T1531
+- Technique: Account Access Removal
+- Tactic: Impact
+
+This mapping was assigned by the Wazuh detection rule. The investigation did not establish actual account removal or malicious impact.
+
+## Investigation Findings
+
+The Windows endpoint generated a failed authentication event during an authorized security simulation. The Wazuh agent collected and forwarded the event to the AWS-hosted Wazuh manager.
+
+Wazuh successfully matched rule 60122 and generated a level 5 security alert.
+
+The source address was localhost, and the authentication substatus indicated a nonexistent username. No evidence of an external attack or repeated password guessing was identified in the reviewed event.
+
+## Incident Classification
+- Detection Accuracy: True Positive
+- Activity Classification: Authorized Security Simulation
+- Malicious Activity: Not established
+- Brute Force: Not confirmed
+- Containment Required: No
+
+## Recommendations
+- Monitor repeated authentication failures.
+- Correlate failed and successful login events.
+- Investigate unusual source IP addresses.
+- Implement appropriate authentication failure thresholds.
+- Escalate suspicious authentication patterns.
+
+## Conclusion
+
+Successfully validated Windows authentication monitoring, centralized log collection, Wazuh alert generation, alert triage, MITRE ATT&CK interpretation and incident documentation in an AWS-hosted SOC environment.

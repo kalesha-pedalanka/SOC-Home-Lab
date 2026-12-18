@@ -1,0 +1,54 @@
+# INC-003 — Windows Brute-Force Detection and Investigation
+
+## 1. Incident Overview
+- Incident ID: INC-003
+- Date: 07 December 2026
+- Incident Type: Repeated Authentication Failures
+- Environment: AWS Cloud-Based Wazuh SOC Lab
+- Endpoint: SOC-WINDOWS-01
+- Agent ID: 001
+- Severity: Wazuh Level 10
+
+## 2. Detection Details
+- Windows Event ID: 4625
+- Individual Detection Rule: 60122
+- Individual Alert Level: 5
+- Correlation Rule: 60204
+- Rule Description: Multiple Windows Logon Failures
+- Total Matching Alert Records: 11
+- Target Username: SOC-TestUser
+- Detection Time: Approximately 13:26
+
+## 3. Attack Simulation
+Multiple controlled authentication failures were generated using PowerShell against a nonexistent local test account.
+
+Windows recorded authentication failures, which were forwarded to the AWS-hosted Wazuh SIEM.
+
+## 4. Investigation
+- Verified Windows Security Event ID 4625.
+- Confirmed individual authentication failure alerts.
+- Identified automatic event correlation using Wazuh rule 60204.
+- Verified escalation from alert level 5 to level 10.
+- Performed a successful-login investigation using Event ID 4624.
+
+## 5. MITRE ATT&CK Reference
+- Technique: T1110 — Brute Force
+- Tactic: Credential Access
+
+This technique represents the simulated behavior. The actual Wazuh rule mapping should be verified separately.
+
+## 6. Incident Classification
+- Detection Verdict: True Positive — Authorized Simulation
+- Threat Source: Local Windows Endpoint
+- Actual Compromise: Not established
+- Containment: Not required for the authorized simulation
+
+## 7. Recommendations
+- Monitor repeated authentication failures.
+- Implement appropriate account lockout policies.
+- Investigate successful logins following repeated failures.
+- Enable multifactor authentication where supported.
+- Escalate unexpected authentication patterns.
+
+## 8. Conclusion
+Successfully simulated and detected repeated Windows authentication failures using an AWS-hosted Wazuh SIEM. The investigation demonstrated endpoint monitoring, event correlation, alert prioritization and SOC incident investigation skills.

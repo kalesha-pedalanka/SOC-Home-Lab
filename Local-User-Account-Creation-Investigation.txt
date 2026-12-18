@@ -1,0 +1,106 @@
+# SOC Incident Investigation Report
+
+## Local User Account Creation Detection
+
+### 1. Incident overview
+
+- Project: AWS Wazuh SOC Lab
+- Incident date: 08 December 2026
+- Incident type: Local User Account Creation
+- Severity: Medium
+- Detection source: Wazuh SIEM
+- Classification: Benign — Authorized Security Simulation
+- Status: Investigated, pending cleanup
+
+### 2. Detection details
+
+- Endpoint: SOC-WINDOWS-01
+- Computer name: ZEBRONICS
+- Windows Event ID: 4720
+- Windows Event Record ID: 3242763
+- Wazuh Rule ID: 60109
+- Wazuh Rule Level: 8
+- Rule description: User account enabled or created
+- Event time: 11:31:23 AM
+- Alert time: 11:31:27.780 AM
+- Observed timestamp difference: Approximately 4.8 seconds
+
+### 3. Investigation findings
+
+A temporary local account named SOC-Lab-User was created by the existing user sathi using PowerShell.
+
+Windows Security auditing successfully recorded Event ID 4720. The Wazuh agent forwarded the event to the cloud-hosted Wazuh infrastructure, where rule 60109 generated an alert.
+
+The account creator, target username, computer name and event details were correlated between Windows Security logs and Wazuh.
+
+### 4. MITRE ATT&CK mapping
+
+Original Wazuh mapping:
+
+- Technique ID: T1098
+- Technique: Account Manipulation
+- Tactic: Persistence
+
+Analyst scenario mapping:
+
+- Technique ID: T1136.001
+- Technique: Create Account — Local Account
+- Tactic: Persistence
+
+The analyst mapping more specifically describes the simulated account creation activity.
+
+### 5. Account configuration and privilege analysis
+
+- Account name: SOC-Lab-User
+- Account enabled: True
+- Password required: False
+- Password last set: 08 December 2026, 11:31:23 AM
+- Password expiration: 19 January 2027
+- Account expiration: Not configured
+- Last logon: No recorded value
+- Principal source: Local
+- Direct Administrators group membership: Not detected
+- Direct Users group membership: Not detected
+
+Indirect group membership and effective permissions were not independently tested.
+
+### 6. Security impact
+
+Unauthorized local account creation could allow an attacker to maintain persistence on a compromised endpoint.
+
+The PasswordRequired setting was identified as a potential security weakness. No unauthorized access or malicious activity was established during this controlled simulation.
+
+### 7. Compliance mapping
+
+- NIST 800-53: AC.2, IA.4, AU.14, AC.7
+- PCI DSS: 8.1.2, 10.2.5
+- TSC: CC6.8, CC7.2, CC7.3
+
+### 8. Evidence references
+
+- Local-User-01-Audit-Policy.png
+- Local-User-02-Account-Creation.png
+- Local-User-03-Event-4720.png
+- Local-User-04-Wazuh-Alert-Detection.png
+- Local-User-05-Detailed-Alert-Investigation.png
+- Local-User-06-MITRE-ATTACK-Mapping.png
+- Local-User-07-Group-Membership-Verification.png
+- Local-User-08-Account-Configuration.png
+
+### 9. Recommended response
+
+- Verify account creation authorization.
+- Investigate the account creator.
+- Review account privileges and password requirements.
+- Disable or remove unauthorized accounts.
+- Monitor subsequent authentication and account modification events.
+
+### 10. Final conclusion
+
+The AWS-hosted Wazuh SIEM successfully detected local user account creation on the monitored Windows endpoint.
+
+The alert was investigated and classified as a benign authorized security simulation.
+
+Detection result: Successful.
+
+Closure status: Pending test account removal and cleanup verification.

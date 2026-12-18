@@ -1,0 +1,68 @@
+# Scheduled Task Creation Investigation
+
+## Incident Overview
+
+- Investigation date: December 8, 2026
+- Endpoint: SOC-WINDOWS-01
+- SIEM: Wazuh hosted on AWS EC2
+- Alert description: A scheduled task was created
+- Windows Event ID: 4698
+- Wazuh Rule ID: 60228
+- Rule Level: 4
+- Classification: Authorized Security Simulation
+
+## Detection Details
+
+- Task name: SOC-Lab-Test-02
+- Computer: ZEBRONICS
+- User: sathi
+- Creation time: 11:10:35 AM
+- Detection time: 11:10:39 AM
+- Scheduled execution: 11:59 PM
+- Executable: notepad.exe
+- Arguments: None
+
+## MITRE ATT&CK Mapping
+
+- Wazuh technique ID: T1053
+- Technique: Scheduled Task/Job
+- Relevant sub-technique: T1053.005 — Scheduled Task
+- Tactics: Execution, Persistence, Privilege Escalation
+
+## Investigation Process
+
+1. Verified Windows audit policy.
+2. Created an authorized test scheduled task.
+3. Verified Windows Security Event ID 4698.
+4. Identified a Wazuh agent connectivity issue caused by an outdated AWS public IP address.
+5. Updated the Wazuh agent configuration and restored connectivity.
+6. Generated a fresh scheduled task creation event.
+7. Confirmed successful detection in Wazuh.
+8. Investigated the task name, creator and configuration.
+9. Verified the MITRE ATT&CK mapping.
+10. Confirmed that the configured executable was notepad.exe without additional arguments.
+
+## Findings
+
+The scheduled task was intentionally created for security detection testing. The observed configuration matched the expected benign test activity.
+
+Scheduled task creation can be associated with malicious execution or persistence. However, the available evidence does not establish malicious activity in this case.
+
+## Recommended Response
+
+- Verify the legitimacy of newly created scheduled tasks.
+- Investigate suspicious executables and command-line arguments.
+- Monitor unauthorized scheduled task creation.
+- Remove the authorized test tasks after evidence collection.
+
+## Conclusion
+
+Successfully validated scheduled task creation detection using Windows Security logs and a cloud-hosted Wazuh SIEM.
+
+The investigation demonstrated endpoint monitoring, alert triage, configuration analysis, MITRE ATT&CK mapping and agent connectivity troubleshooting.
+
+Detection status: Successful
+
+Incident classification: Benign authorized activity
+
+Closure status: Pending test task cleanup.
